@@ -1,0 +1,90 @@
+/* Kala Reef interface: chart-room brass, teal glass, coral task markers. */
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #79c7d8; font-family: Georgia, 'Times New Roman', serif; color: #17333a; }
+#scene { position: fixed; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; }
+#scene:active { cursor: grabbing; }
+#vignette { position: fixed; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center, transparent 58%, rgba(10, 45, 58, .28) 100%); }
+
+#titleCard { position: fixed; top: 18px; left: 22px; color: #fff8e7; text-shadow: 0 2px 14px rgba(6, 48, 64, .55); pointer-events: none; }
+#titleCard h1 { margin: 0; font-size: 34px; letter-spacing: .14em; font-weight: 700; }
+#titleCard p { margin: 2px 0 0 3px; font-size: 15px; letter-spacing: .22em; text-transform: uppercase; }
+
+#questTracker, #statusCard {
+  position: fixed; background: rgba(255, 248, 231, .92); border: 2px solid rgba(122, 82, 32, .55);
+  border-radius: 14px; box-shadow: 0 12px 32px rgba(8, 48, 64, .28); backdrop-filter: blur(3px);
+}
+#questTracker { top: 96px; left: 22px; width: 308px; padding: 14px 16px 13px; }
+#questStep { font: 700 11px/1.2 Verdana, sans-serif; letter-spacing: .18em; color: #b3542e; }
+#questTitle { margin: 5px 0 5px; font-size: 21px; line-height: 1.15; }
+#questText { margin: 0; font-size: 14.5px; line-height: 1.4; color: #40565c; }
+#questProgress { height: 9px; margin-top: 11px; border-radius: 99px; background: #d9c9a3; overflow: hidden; }
+#questBar { display: block; height: 100%; width: 0; border-radius: 99px; background: linear-gradient(90deg, #e9a13b, #d95f35); transition: width .45s ease; }
+#questMeta { margin-top: 7px; font: 700 12px Verdana, sans-serif; color: #6b4d1f; }
+
+#statusCard { top: 18px; right: 22px; width: 218px; padding: 12px 15px; }
+.stat { display: flex; justify-content: space-between; padding: 3px 0; font-size: 14px; }
+.stat span { color: #63777c; } .stat strong { font-family: Verdana, sans-serif; font-size: 13px; }
+#tideBox { margin-top: 9px; padding-top: 9px; border-top: 1px solid #d9c9a3; }
+#tideLabel { font: 700 11px Verdana, sans-serif; letter-spacing: .14em; color: #146b7a; }
+#tideTrack { position: relative; height: 11px; margin: 6px 0 5px; border-radius: 99px; background: linear-gradient(90deg, #ead9a8, #7fc6cf, #146b8a); }
+#tideFill { position: absolute; inset: 0 auto 0 0; width: 50%; border-radius: 99px; background: rgba(255,255,255,.34); }
+#tideMark { position: absolute; top: -3px; width: 4px; height: 17px; border-radius: 3px; background: #17333a; left: 50%; }
+#tideHint { font-size: 12.5px; font-style: italic; color: #63777c; }
+
+#minimap {
+  position: fixed; right: 22px; bottom: 58px; width: 248px; height: 248px; border-radius: 50%;
+  border: 3px solid rgba(255, 248, 231, .9); box-shadow: 0 14px 34px rgba(8, 48, 64, .35); background: #2e7f96;
+}
+#compass {
+  position: fixed; top: 18px; left: 50%; transform: translateX(-50%); display: flex; gap: 9px; align-items: center;
+  padding: 7px 15px; border-radius: 99px; background: rgba(16, 54, 66, .72); color: #fff8e7;
+  font: 700 12px Verdana, sans-serif; letter-spacing: .08em;
+}
+#compassNeedle { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #e9a13b; color: #17333a; }
+
+#prompt, #toast {
+  position: fixed; left: 50%; transform: translateX(-50%); padding: 10px 18px; border-radius: 99px;
+  background: rgba(16, 54, 66, .88); color: #fff8e7; font-size: 16px; box-shadow: 0 10px 26px rgba(8,48,64,.3);
+}
+#prompt { bottom: 112px; } #prompt b { color: #ffc65c; }
+#toast { bottom: 164px; background: rgba(255, 248, 231, .96); color: #17333a; border: 2px solid #e9a13b; max-width: 620px; text-align: center; }
+
+#controls {
+  position: fixed; left: 22px; bottom: 18px; display: flex; flex-wrap: wrap; gap: 6px 14px; max-width: 660px;
+  padding: 9px 14px; border-radius: 12px; background: rgba(16, 54, 66, .66); color: #eaf6f4; font: 12px Verdana, sans-serif;
+}
+#controls b { color: #ffc65c; }
+
+#mapOverlay { position: fixed; inset: 0; display: grid; place-items: center; background: rgba(9, 38, 50, .55); z-index: 5; }
+#mapOverlay[hidden] { display: none; }
+#mapPanel { width: min(1040px, 94vw); padding: 18px 20px 14px; border-radius: 18px; background: #f7ecd2; border: 3px solid #8a6428; box-shadow: 0 24px 70px rgba(0,0,0,.4); }
+#mapHead { display: flex; justify-content: space-between; align-items: start; gap: 20px; }
+#mapHead h2 { margin: 0; font-size: 28px; } #mapHead p { margin: 3px 0 10px; color: #63777c; font-style: italic; }
+#fullMap { width: 100%; height: auto; display: block; border-radius: 12px; border: 2px solid #b99b5f; }
+#mapLegend { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 10px; font: 12px Verdana, sans-serif; color: #40565c; }
+.dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 6px; border: 1px solid rgba(0,0,0,.25); }
+.dot.gold { background: #f2b33d; } .dot.teal { background: #15917b; } .dot.coral { background: #e2603f; }
+.dot.white { background: #fff; } .dot.blue { background: #2b6cb0; }
+
+button {
+  font: 700 15px Verdana, sans-serif; color: #fff8e7; background: linear-gradient(180deg, #d95f35, #b94a28);
+  border: 0; border-radius: 99px; padding: 12px 24px; cursor: pointer; box-shadow: 0 8px 20px rgba(120, 45, 20, .35);
+}
+button:hover { filter: brightness(1.08); }
+#closeMap { padding: 9px 16px; font-size: 13px; }
+
+#startCard, #winCard {
+  position: fixed; left: 50%; bottom: 9vh; transform: translateX(-50%); width: min(640px, 92vw); text-align: center;
+  padding: 24px 34px 20px; border-radius: 20px; background: rgba(255, 248, 231, .94); border: 2px solid rgba(122,82,32,.6);
+  box-shadow: 0 24px 64px rgba(8,48,64,.38); z-index: 4;
+}
+#winCard[hidden] { display: none; }
+.eyebrow { font: 700 11px Verdana, sans-serif; letter-spacing: .22em; color: #b3542e; }
+#startCard h2, #winCard h2 { margin: 7px 0 8px; font-size: 31px; line-height: 1.12; }
+#startCard p, #winCard p { margin: 0 auto 16px; max-width: 540px; font-size: 16px; line-height: 1.5; color: #40565c; }
+#startCard small { display: block; margin-top: 11px; font: 12px Verdana, sans-serif; color: #63777c; }
+
+@media (max-width: 900px) {
+  #questTracker { width: 250px; } #statusCard { display: none; }
+  #minimap { width: 168px; height: 168px; } #controls { display: none; }
+}

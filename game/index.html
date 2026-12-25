@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KALA REEF — Chart the Moving Coast</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="scene"></canvas>
+<div id="vignette"></div>
+
+<header id="titleCard">
+  <h1>KALA REEF</h1>
+  <p>Chart the Moving Coast</p>
+</header>
+
+<section id="questTracker" aria-label="Current task">
+  <div id="questStep">TASK 1 OF 5</div>
+  <h2 id="questTitle">Chart the harbour landmarks</h2>
+  <p id="questText">Walk or sail to each gold beacon and press E to survey it.</p>
+  <div id="questProgress"><span id="questBar"></span></div>
+  <div id="questMeta">0 / 4 charted · next: Pearl Docks · 42 m</div>
+</section>
+
+<aside id="statusCard" aria-label="Explorer status">
+  <div class="stat"><span>Mode</span><strong id="modeStat">On foot</strong></div>
+  <div class="stat"><span>Pearl shells</span><strong id="shellStat">0 / 24</strong></div>
+  <div class="stat"><span>Charts</span><strong id="chartStat">0 / 12</strong></div>
+  <div class="stat"><span>Score</span><strong id="scoreStat">0</strong></div>
+  <div id="tideBox">
+    <div id="tideLabel">TIDE · RISING</div>
+    <div id="tideTrack"><span id="tideFill"></span><i id="tideMark"></i></div>
+    <div id="tideHint">Low tide bares the Sandspit causeway</div>
+  </div>
+</aside>
+
+<canvas id="minimap" width="248" height="248" aria-label="Route map"></canvas>
+<div id="compass"><span id="compassNeedle">N</span><span id="compassText">N · route ahead</span></div>
+
+<div id="prompt" hidden>Press <b>E</b> to survey</div>
+<div id="toast" hidden></div>
+
+<footer id="controls">
+  <span><b>WASD</b> move</span><span><b>Mouse drag</b> camera</span><span><b>Shift</b> run / full sail</span>
+  <span><b>E</b> survey &amp; talk</span><span><b>F</b> board skiff</span><span><b>M</b> chart map</span><span><b>Space</b> hop</span>
+</footer>
+
+<section id="mapOverlay" hidden aria-label="Full chart map">
+  <div id="mapPanel">
+    <div id="mapHead">
+      <div><h2>The Kala Reef Chart</h2><p>Gold route = your current task · the coast moves with the tide</p></div>
+      <button id="closeMap" type="button">Close map (M)</button>
+    </div>
+    <canvas id="fullMap" width="980" height="620"></canvas>
+    <div id="mapLegend">
+      <span><i class="dot gold"></i>Task route</span><span><i class="dot teal"></i>Charted</span>
+      <span><i class="dot coral"></i>Landmark</span><span><i class="dot white"></i>You</span>
+      <span><i class="dot blue"></i>Skiff</span><span>Dashed causeway appears at low tide</span>
+    </div>
+  </div>
+</section>
+
+<section id="startCard">
+  <div class="eyebrow">AN OPEN-WORLD CARTOGRAPHY GAME</div>
+  <h2>The coast will not sit still.</h2>
+  <p>Sail and walk a reef archipelago whose sandbars rise and drown with the tide.
+     Survey 12 landmarks, carry tide charts between harbours, gather pearl shells,
+     and ring the Meridian bell when the water is high.</p>
+  <button id="startButton" type="button">Begin charting</button>
+  <small>WASD + mouse · E survey · F board the skiff · M open the chart</small>
+</section>
+
+<section id="winCard" hidden>
+  <div class="eyebrow">THE CHART IS COMPLETE</div>
+  <h2>The Meridian bell rings over Kala Reef.</h2>
+  <p id="winText">Every landmark is charted.</p>
+  <button id="againButton" type="button">Keep exploring</button>
+</section>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
